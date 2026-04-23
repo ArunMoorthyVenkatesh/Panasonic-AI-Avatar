@@ -2,6 +2,27 @@
 node_modules/
 .pnpm-store/
 
+# Next.js
+.next/
+out/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Runtime artifacts
+received_images/
+/tmp/
+
 # IDE
 .idea/
 .vscode/

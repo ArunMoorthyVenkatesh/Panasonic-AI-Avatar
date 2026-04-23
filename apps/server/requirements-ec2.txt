@@ -1,0 +1,11 @@
+torch==2.6.0
+transformers==4.48.2
+numpy==1.26.4
+groq==1.2.0
+kokoro==0.9.4
+fastapi[standard]==0.115.6
+uvicorn==0.34.3
+soundfile==0.13.1
+scipy==1.15.2
+python-multipart==0.0.26
+accelerate>=0.26.0

@@ -180,6 +180,7 @@ const VoiceBlob: React.FC<{
             filter="url(#glow)"
             className="transition-all duration-75 ease-out"
             transform={`translate(${(maxSize + 20 - displaySize) / 2}, ${(maxSize + 20 - displaySize) / 2})`}
+            suppressHydrationWarning
           />
 
           <circle
@@ -310,7 +311,7 @@ const VoiceActivityDetector: React.FC<VoiceActivityDetectorProps> = ({
 
   const [config, setConfig] = useState<VADConfig>({
     energyThreshold: 0.02,
-    conversationBreakDuration: 2.5,
+    conversationBreakDuration: 1.5,
     minSpeechDuration: 0.8,
     maxSpeechDuration: 15,
     sampleRate: 16000

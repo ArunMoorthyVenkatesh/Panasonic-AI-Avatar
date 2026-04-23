@@ -5,7 +5,7 @@
     "scripts": {
       "dev": "uv run uvicorn app.main:app --reload",
       "start": "uv run uvicorn app.main:app",
-      "format": "uv run black .",
-      "format:check": "uv run black --check ."
+      "format": "black .",
+      "format:check": "black --check ."
     }
   }

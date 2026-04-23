@@ -68,9 +68,14 @@ interface WebSocketProviderProps {
   serverUrl?: string;
 }
 
+const defaultServerUrl =
+  typeof window !== 'undefined'
+    ? `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.hostname}/ws/test-client`
+    : 'ws://localhost:8000/ws/test-client';
+
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   children,
-  serverUrl = 'ws://localhost:8000/ws/test-client'
+  serverUrl = defaultServerUrl
 }) => {
   const wsRef = useRef<WebSocket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
@@ -93,7 +98,11 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   >(null);
 
   const connect = useCallback(async () => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) return;
+    if (
+      wsRef.current?.readyState === WebSocket.OPEN ||
+      wsRef.current?.readyState === WebSocket.CONNECTING
+    )
+      return;
 
     try {
       setIsConnecting(true);
